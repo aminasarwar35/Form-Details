@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members Detail - Registration Form</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Print Styles for clean A4 table output */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            table {
+                font-size: 11px !important;
+            }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 6px 8px !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+    <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Header Banner -->
+        <header class="bg-gradient-to-r from-emerald-700 to-teal-600 rounded-2xl shadow-lg p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                    Member Registration Portal
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Members Detail Form</h1>
+                <p class="text-emerald-100 text-sm sm:text-base mt-1">
+                    Barah-e-karam apni mukammal aur durust maloomat darj karein.
+                </p>
+            </div>
+        </header>
+
+        <!-- Notification Banner (Hidden by default) -->
+        <div id="toastMessage" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 no-print">
+            <span id="toastIcon" class="text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </span>
+            <p id="toastText" class="text-sm font-medium">Details saved successfully!</p>
+        </div>
+
+        <!-- Member Self-Fill Form Card -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden no-print">
+            <div class="border-b border-slate-100 bg-slate-50/70 px-6 py-4 flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-semibold text-slate-800 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Fill Member Information
+                </h2>
+                <span class="text-xs text-slate-500 font-medium">* Required fields</span>
+            </div>
+
+            <form id="memberForm" class="p-6 sm:p-8 space-y-6">
+                
+                <!-- Row 1: Date -->
+                <div>
+                    <label for="entryDate" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Date <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="date" id="entryDate" name="entryDate" required
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                </div>
+
+                <!-- Row 2: Member Name (Member ID removed) -->
+                <div>
+                    <label for="memberName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Member Name <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="memberName" name="memberName" required placeholder="e.g. Muhammad Ali"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                </div>
+
+                <!-- Row 3: CNIC Number & Mobile Number -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="cnic" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            CNIC Number <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="cnic" name="cnic" required maxlength="15" inputmode="numeric"
+                            placeholder="00000-0000000-0"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 font-mono placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        <p class="text-xs text-slate-400 mt-1">13-digit CNIC (dashes automatically add ho jayengi)</p>
+                    </div>
+
+                    <div>
+                        <label for="mobile" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Mobile Number <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="tel" id="mobile" name="mobile" required maxlength="12" inputmode="tel"
+                            placeholder="0300-0000000"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 font-mono placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        <p class="text-xs text-slate-400 mt-1">WhatsApp / Active mobile number likhein</p>
+                    </div>
+                </div>
+
+                <!-- Row 4: Complete Location (AREA / City / Full Address) -->
+                <div class="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200/70 space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                        Complete Location (Area / City / Full Address)
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="area" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Area / Town <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="area" name="area" required placeholder="e.g. Shahdara Town"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                City <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="city" name="city" required placeholder="e.g. Lahore"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="location" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Complete Location / Address <span class="text-xs font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <input type="text" id="location" name="location" placeholder="e.g. Street 4, Main Bazar (Optional)"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 5 (LAST): Refer ID & Name (jis ny Refer Keya) -->
+                <div class="bg-amber-50/50 p-4 sm:p-5 rounded-xl border border-amber-200/70 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">
+                            Refer ID & Name (jis ny Refer Keya)
+                        </span>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-medium">
+                            Sponsor / Referrer Info
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="referId" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Refer ID <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="referId" name="referId" required placeholder="e.g. REF-501"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="referName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Refer Name <span class="text-xs text-slate-500">(jis ny Refer Keya)</span> <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="referName" name="referName" required placeholder="e.g. Usman Tariq"
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button (Save & Share on WhatsApp Only) -->
+                <div class="pt-2 flex items-center justify-end">
+                    <button type="submit"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.435 5.174L2 22l4.962-1.302A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                        Save &amp; Share on WhatsApp
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </div>
+
+    <script>
+        // Storage Key
+        const STORAGE_KEY = 'members_detail_records_v1';
+        let membersList = [];
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadRecords();
+            setDefaultDate();
+            setupInputFormatting();
+        });
+
+        // Set today's date
+        function setDefaultDate() {
+            const dateInput = document.getElementById('entryDate');
+            if (dateInput) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = `${yyyy}-${mm}-${dd}`;
+            }
+        }
+
+        // Auto-format CNIC (00000-0000000-0) and Mobile (0300-0000000)
+        function setupInputFormatting() {
+            const cnicInput = document.getElementById('cnic');
+            if (cnicInput) {
+                cnicInput.addEventListener('input', (e) => {
+                    let digits = e.target.value.replace(/\D/g, '').slice(0, 13);
+                    if (digits.length > 12) {
+                        e.target.value = `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+                    } else if (digits.length > 5) {
+                        e.target.value = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+                    } else {
+                        e.target.value = digits;
+                    }
+                });
+            }
+
+            const mobileInput = document.getElementById('mobile');
+            if (mobileInput) {
+                mobileInput.addEventListener('input', (e) => {
+                    let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+                    if (digits.length > 4) {
+                        e.target.value = `${digits.slice(0, 4)}-${digits.slice(4)}`;
+                    } else {
+                        e.target.value = digits;
+                    }
+                });
+            }
+        }
+
+        // Load records from localStorage
+        function loadRecords() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    membersList = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Error loading records:', e);
+                membersList = [];
+            }
+        }
+
+        // Save records to localStorage
+        function saveRecords() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(membersList));
+            } catch (e) {
+                console.error('Error saving records:', e);
+            }
+        }
+
+        // Get form data object
+        function getFormRecord() {
+            return {
+                id: Date.now().toString(),
+                date: document.getElementById('entryDate').value,
+                memberName: document.getElementById('memberName').value.trim(),
+                cnic: document.getElementById('cnic').value.trim(),
+                mobile: document.getElementById('mobile').value.trim(),
+                area: document.getElementById('area').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                location: document.getElementById('location').value.trim(),
+                referId: document.getElementById('referId').value.trim(),
+                referName: document.getElementById('referName').value.trim()
+            };
+        }
+
+        // Format and open WhatsApp message for a record
+        function openWhatsAppShare(record) {
+            const fullLocation = [record.area, record.city, record.location].filter(Boolean).join(', ') || '-';
+            const message = `*📋 Member Detail Registration*\n\n` +
+                `*Date:* ${formatDisplayDate(record.date)}\n` +
+                `*Member Name:* ${record.memberName}\n` +
+                `*CNIC Number:* ${record.cnic}\n` +
+                `*Mobile Number:* ${record.mobile}\n` +
+                `*Complete Location:* ${fullLocation}\n` +
+                `*Refer ID:* ${record.referId}\n` +
+                `*Refer Name:* ${record.referName}`;
+
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Form Submission (Save & Share on WhatsApp)
+        document.getElementById('memberForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const record = getFormRecord();
+            membersList.push(record);
+            saveRecords();
+            resetFormFields();
+            showToast('Detail save ho gayi! WhatsApp khul raha hai...');
+            openWhatsAppShare(record);
+        });
+
+        // Reset form fields
+        function resetFormFields() {
+            document.getElementById('memberForm').reset();
+            setDefaultDate();
+        }
+
+        // Format date nicely (e.g., 12-Dec-2026)
+        function formatDisplayDate(isoDate) {
+            if (!isoDate) return '-';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const mIndex = parseInt(parts[1], 10) - 1;
+            return `${parts[2]}-${months[mIndex] || parts[1]}-${parts[0]}`;
+        }
+
+        // Show custom toast notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
